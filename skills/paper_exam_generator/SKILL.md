@@ -125,8 +125,8 @@ description: "專門為教師設計的出題 Agent。引導教師產生四合一
 
 ### 7. 固定 HTML 模板規則 (Templates)
 - 學生點讀 HTML 與教師講解簡報 HTML 生成時，必須優先從以下路徑讀取模板：
-  - 學生點讀模板：`C:\Users\pppch\.gemini\config\skills\paper_exam_generator\resources\templates\student_template.html`
-  - 教師簡報模板：`C:\Users\pppch\.gemini\config\skills\paper_exam_generator\resources\templates\teacher_template.html`
+  - 學生點讀模板：`resources/templates/student_template.html`（相對於本 skill 目錄）
+  - 教師簡報模板：`resources/templates/teacher_template.html`（相對於本 skill 目錄）
 - 若模板檔案存在，讀取後替換以下大括號佔位符：
   - `{{EXAM_TITLE}}`：考卷完整標題。
   - `{{TOPIC}}`：課文或單元名稱（如「視力與偏見」）。
