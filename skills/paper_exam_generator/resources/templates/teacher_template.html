@@ -12,7 +12,7 @@
     :root {
       --outer-bg: #F3F2EE;
       --card-bg: #FFFFFF;
-      --subcard-bg: #F8FAF9;
+      --subcard-bg: #FFFFFF;
       --text-main: #1F2937;
       --text-muted: #6B7280;
       --accent: #355E4B;
@@ -185,25 +185,21 @@
       transform: scale(1.1);
     }
 
-    /* Main Stage */
+    /* Main Stage - Cardless open layout */
     .slide-body {
       flex: 1;
       position: relative;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 36px 40px 84px 40px;
+      align-items: flex-start;
+      padding: 56px 56px 96px 56px;
       overflow-y: auto;
     }
 
     .slide-card {
       width: 100%;
-      max-width: 1040px;
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      box-shadow: var(--shadow-card);
-      padding: 40px 48px;
+      max-width: 1060px;
+      margin: auto 0;
       position: relative;
       z-index: 10;
       pointer-events: none;
