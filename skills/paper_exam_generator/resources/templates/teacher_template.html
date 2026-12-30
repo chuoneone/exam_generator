@@ -76,55 +76,90 @@
       flex-direction: column;
     }
 
-    /* Floating Collapsible Pill Toolbar (Top Right, Collapsed by default) */
-    .floating-pill-wrap {
+    /* 控制列：收合時只剩右下角一顆頁碼，展開後才出現換題、答案與工具 */
+    .dock {
       position: fixed;
-      top: 18px;
-      right: 22px;
+      right: 20px;
+      bottom: 18px;
       z-index: 200;
       display: flex;
-      align-items: center;
-      gap: 6px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: calc(100vw - 40px);
+    }
+
+    .dock-bar,
+    .dock-tools {
       background-color: var(--card-bg);
       border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 5px 8px;
       box-shadow: var(--shadow-pill);
-      max-width: calc(100vw - 44px);
-      overflow-x: auto;
-      scrollbar-width: none;
     }
 
-    .floating-pill-wrap::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill-tools-tray {
-      display: none;
+    .dock-bar {
+      display: flex;
       align-items: center;
+      gap: 2px;
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .dock-tools {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 16px;
+    }
+
+    .dock.open.tools-open .dock-tools {
+      display: flex;
+    }
+
+    .dock:not(.open) .dock-bar {
+      background-color: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .dock:not(.open) .dock-extra {
+      display: none !important;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
-    .floating-pill-wrap.expanded .pill-tools-tray {
+    .pen-options {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pen-options.show {
       display: flex;
     }
 
     .pill-btn {
       background: transparent;
-      border: 1px solid transparent;
+      border: none;
       color: var(--text-main);
-      height: 32px;
-      padding: 0 10px;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 10pt;
+      font-size: 11.5pt;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
       white-space: nowrap;
-      transition: all 0.16s ease;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
     .pill-btn:hover {
@@ -132,41 +167,36 @@
       color: var(--accent);
     }
 
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
     .pill-btn.active {
       background-color: var(--accent);
       color: #FFFFFF;
     }
 
-    .pill-toggle-btn {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      font-weight: 600;
-    }
-
-    .pill-divider {
-      width: 1px;
-      height: 18px;
-      background-color: var(--border-subtle);
-      flex-shrink: 0;
+    .page-btn {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .pill-select {
       background-color: var(--subcard-bg);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      height: 30px;
+      height: 34px;
       padding: 0 8px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 9.5pt;
-      outline: none;
+      font-size: 10.5pt;
       cursor: pointer;
     }
 
     .color-dot {
-      width: 18px;
-      height: 18px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 2px solid var(--card-bg);
       box-shadow: 0 0 0 1px var(--border-subtle);
@@ -192,14 +222,14 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 56px 56px 96px 56px;
+      padding: 9vh 64px 96px 64px;
       overflow-y: auto;
     }
 
     .slide-card {
       width: 100%;
       max-width: 1060px;
-      margin: auto 0;
+      margin: 0;
       position: relative;
       z-index: 10;
       pointer-events: none;
@@ -209,50 +239,25 @@
       pointer-events: auto;
     }
 
-    /* Card Top Meta Row */
-    .slide-meta-row {
+    .question-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 28px;
-      border-bottom: 2px solid var(--accent);
+      align-items: flex-start;
+      gap: 22px;
     }
 
-    .q-badge-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .q-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-size: 14.5pt;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .q-number {
       flex-shrink: 0;
-    }
-
-    .lesson-title-label {
-      font-size: 11.5pt;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .category-pill {
-      background-color: var(--accent-soft);
+      min-width: 1.2em;
+      text-align: right;
       color: var(--accent);
-      border: 1px solid var(--accent-border);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 10.5pt;
-      font-weight: 600;
+      font-size: calc(22pt * var(--text-scale));
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .question-main {
+      flex: 1;
+      min-width: 0;
     }
 
     /* Question Text */
@@ -281,18 +286,16 @@
       font-family: 'LXGW WenKai TC', 'Noto Sans TC', sans-serif;
       font-size: calc(17pt * var(--text-scale));
       line-height: 1.5;
-      padding: 15px 22px;
-      background-color: var(--subcard-bg);
-      border: 1.5px solid var(--border-subtle);
+      padding: 12px 18px;
+      margin-left: -18px;
+      border: 1.5px solid transparent;
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
     .slide-option-item:hover {
-      border-color: var(--accent);
       background-color: var(--accent-soft);
-      transform: translateX(3px);
     }
 
     .slide-option-item.selected-correct {
@@ -308,56 +311,12 @@
       color: var(--wrong-text);
     }
 
-    /* Card Action Buttons */
-    .card-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .action-btn {
-      background-color: var(--subcard-bg);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 10.5pt;
-      font-weight: 500;
-      transition: all 0.16s ease;
-    }
-
-    .action-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .action-btn.primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .action-btn.primary:hover {
-      background-color: var(--accent-hover);
-      color: #FFFFFF;
-    }
-
-    .action-btn.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
     /* Explanation Box */
     .explanation-box {
       margin-top: 22px;
       padding: 18px 22px;
       background-color: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 12px 12px 0;
+      border-radius: 12px;
       display: none;
       font-size: calc(15pt * var(--text-scale));
       line-height: 1.65;
@@ -390,35 +349,9 @@
       cursor: crosshair;
     }
 
-    /* Floating Bottom Navigation Pill */
-    .nav-pill-bar {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 150;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 5px 10px;
-      box-shadow: var(--shadow-pill);
-    }
-
-    .nav-indicator {
-      font-size: 10.5pt;
-      font-weight: 600;
-      color: var(--text-muted);
-      min-width: 64px;
-      text-align: center;
-      user-select: none;
-    }
-
     .svg-icon {
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -431,88 +364,71 @@
 <body>
 
   <div class="deck-container">
-    <!-- Floating Collapsible Pill Toolbar (Collapsed by default) -->
-    <div class="floating-pill-wrap" id="pill-toolbar">
-      <div class="pill-tools-tray" id="pill-tray">
-        <button class="pill-btn" onclick="changeScale(-0.1)" title="縮小字體 (-)">A-</button>
-        <button class="pill-btn" onclick="changeScale(0.1)" title="放大字體 (+)">A+</button>
-        <button class="pill-btn" onclick="toggleTheme()" title="切換深淺主題">主題</button>
-
-        <span class="pill-divider"></span>
-
-        <select id="speech-voice" class="pill-select" style="max-width: 120px;" title="語音角色"></select>
-        <select id="speech-rate" class="pill-select" title="語速">
-          <option value="0.75">0.75x</option>
-          <option value="1.0" selected>1.0x</option>
-          <option value="1.25">1.25x</option>
-          <option value="1.5">1.5x</option>
-        </select>
-        <button class="pill-btn" onclick="speakCurrentQuestion()">朗讀</button>
-        <button class="pill-btn" onclick="stopSpeech()">停止</button>
-
-        <span class="pill-divider"></span>
-
-        <button class="pill-btn" id="draw-mode-btn" onclick="toggleDrawMode()" title="快捷鍵 W">畫筆</button>
-        <button class="color-dot selected" style="background-color: #355E4B;" onclick="setBrushColor('#355E4B', this)" title="森林綠"></button>
-        <button class="color-dot" style="background-color: #DC2626;" onclick="setBrushColor('#DC2626', this)" title="紅"></button>
-        <button class="color-dot" style="background-color: #2563EB;" onclick="setBrushColor('#2563EB', this)" title="藍"></button>
-        <button class="color-dot" style="background-color: #D97706;" onclick="setBrushColor('#D97706', this)" title="黃"></button>
-        <button class="color-dot" style="background-color: #1F2937;" id="dark-brush-btn" onclick="setBrushColor('#1F2937', this)" title="深灰"></button>
-        <button class="pill-btn" id="eraser-btn" onclick="toggleEraser()">橡皮擦</button>
-        <button class="pill-btn" onclick="clearWhiteboard()">清空</button>
-
-        <span class="pill-divider"></span>
-
-        <button class="pill-btn" id="fullscreen-btn" onclick="toggleFullscreen()" title="全螢幕 (F)">全螢幕</button>
-
-        <span class="pill-divider"></span>
-      </div>
-
-      <button class="pill-btn pill-toggle-btn" id="pill-toggle-btn" onclick="toggleToolbarTray()" title="展開或收合工具列">
-        <svg class="svg-icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-        <span id="pill-toggle-label">工具</span>
-      </button>
-    </div>
-
     <!-- Slide Stage -->
     <main class="slide-body" id="slide-body-container">
       <canvas id="whiteboard-canvas"></canvas>
 
       <div class="slide-card">
-        <div class="slide-meta-row">
-          <div class="q-badge-wrap">
-            <span class="q-circle" id="q-number-circle">1</span>
-            <span class="lesson-title-label">《{{TOPIC}}》</span>
+        <div class="question-row">
+          <span class="q-number" id="q-number">1</span>
+          <div class="question-main">
+            <div class="slide-question-text" id="question-text">題目載入中...</div>
+            <div class="slide-options" id="options-container"></div>
+            <div class="explanation-box interactive-element" id="explanation-box">
+              <div class="answer-tag" id="correct-answer"></div>
+              <div class="explanation-body" id="explanation-text"></div>
+            </div>
           </div>
-          <span class="category-pill" id="q-category-pill">{{TOPIC}}</span>
-        </div>
-
-        <div class="slide-question-text" id="question-text">題目載入中...</div>
-        <div class="slide-options" id="options-container"></div>
-
-        <div class="card-actions-row">
-          <button class="action-btn primary interactive-element" id="toggle-answer-btn" onclick="toggleAnswer()">顯示答案與解析</button>
-          <button class="action-btn interactive-element" id="toggle-opts-btn" onclick="toggleOptionsVisibility()">隱藏選項</button>
-        </div>
-
-        <div class="explanation-box interactive-element" id="explanation-box">
-          <div class="answer-tag" id="correct-answer">正確答案：</div>
-          <div class="explanation-body" id="explanation-text">詳細解析...</div>
         </div>
       </div>
     </main>
 
-    <!-- Floating Bottom Navigation Pill -->
-    <nav class="nav-pill-bar">
-      <button class="pill-btn" onclick="prevSlide()" title="上一題 (←)">
-        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>上一題</span>
-      </button>
-      <span class="nav-indicator" id="slide-indicator">1 / 1</span>
-      <button class="pill-btn" onclick="nextSlide()" title="下一題 (→)">
-        <span>下一題</span>
-        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
+    <!-- 控制列（預設收合，只剩頁碼） -->
+    <nav class="dock" id="dock">
+      <div class="dock-tools" id="dock-tools">
+        <div class="tool-row">
+          <button class="pill-btn" id="draw-mode-btn" onclick="toggleDrawMode()" title="畫筆 (W)">畫筆</button>
+          <div class="pen-options" id="pen-options">
+            <button class="color-dot selected" style="background-color: #355E4B;" onclick="setBrushColor('#355E4B', this)" title="綠"></button>
+            <button class="color-dot" style="background-color: #DC2626;" onclick="setBrushColor('#DC2626', this)" title="紅"></button>
+            <button class="color-dot" style="background-color: #2563EB;" onclick="setBrushColor('#2563EB', this)" title="藍"></button>
+            <button class="color-dot" style="background-color: #D97706;" onclick="setBrushColor('#D97706', this)" title="黃"></button>
+            <button class="color-dot" style="background-color: #1F2937;" id="dark-brush-btn" onclick="setBrushColor('#1F2937', this)" title="深灰"></button>
+            <button class="pill-btn" id="eraser-btn" onclick="toggleEraser()">橡皮擦</button>
+            <button class="pill-btn" onclick="clearWhiteboard()">清空</button>
+          </div>
+        </div>
+        <div class="tool-row">
+          <button class="pill-btn" onclick="speakCurrentQuestion()">朗讀</button>
+          <button class="pill-btn" onclick="stopSpeech()">停止</button>
+          <select id="speech-rate" class="pill-select" title="語速">
+            <option value="0.75">0.75x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+          <select id="speech-voice" class="pill-select" style="max-width: 130px;" title="語音角色"></select>
+        </div>
+        <div class="tool-row">
+          <button class="pill-btn" onclick="changeScale(-0.1)" title="縮小字體 (-)">A-</button>
+          <button class="pill-btn" onclick="changeScale(0.1)" title="放大字體 (+)">A+</button>
+          <button class="pill-btn" onclick="toggleTheme()">深淺色</button>
+          <button class="pill-btn" id="fullscreen-btn" onclick="toggleFullscreen()" title="全螢幕 (F)">全螢幕</button>
+        </div>
+      </div>
+
+      <div class="dock-bar">
+        <button class="pill-btn dock-extra" id="tools-btn" onclick="toggleTools()" aria-controls="dock-tools" aria-expanded="false">工具</button>
+        <button class="pill-btn dock-extra" id="toggle-opts-btn" onclick="toggleOptionsVisibility()">隱藏選項</button>
+        <button class="pill-btn dock-extra" id="toggle-answer-btn" onclick="toggleAnswer()" title="答案 (空白鍵)">答案</button>
+        <button class="pill-btn dock-extra" onclick="prevSlide()" title="上一題 (←)" aria-label="上一題">
+          <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="pill-btn page-btn" id="slide-indicator" onclick="toggleDock()" aria-expanded="false">1 / 1</button>
+        <button class="pill-btn dock-extra" onclick="nextSlide()" title="下一題 (→)" aria-label="下一題">
+          <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
     </nav>
   </div>
 
@@ -532,12 +448,29 @@
     const canvas = document.getElementById('whiteboard-canvas');
     const ctx = canvas.getContext('2d');
 
-    function toggleToolbarTray() {
-      const wrap = document.getElementById('pill-toolbar');
-      const label = document.getElementById('pill-toggle-label');
-      const expanded = wrap.classList.toggle('expanded');
-      label.textContent = expanded ? '收合' : '工具';
+    // 展開或收合會記住，下次打開維持同樣狀態
+    function setDock(open) {
+      document.getElementById('dock').classList.toggle('open', open);
+      const btn = document.getElementById('slide-indicator');
+      btn.setAttribute('aria-expanded', open);
+      btn.title = open ? '收合控制列 (M)' : '展開控制列 (M)';
+      try { localStorage.setItem('slides-dock', open ? 'open' : 'closed'); } catch (e) {}
     }
+
+    function toggleDock() {
+      setDock(!document.getElementById('dock').classList.contains('open'));
+    }
+
+    function toggleTools() {
+      const open = document.getElementById('dock').classList.toggle('tools-open');
+      const btn = document.getElementById('tools-btn');
+      btn.classList.toggle('active', open);
+      btn.setAttribute('aria-expanded', open);
+    }
+
+    let savedDock = null;
+    try { savedDock = localStorage.getItem('slides-dock'); } catch (e) {}
+    setDock(savedDock === 'open');
 
     function toggleFullscreen() {
       const btn = document.getElementById('fullscreen-btn');
@@ -589,8 +522,10 @@
 
     function resizeCanvas() {
       const container = document.getElementById('slide-body-container');
+      canvas.style.height = '0px';
       canvas.width = container.clientWidth;
-      canvas.height = container.scrollHeight;
+      canvas.height = Math.max(container.scrollHeight, container.clientHeight);
+      canvas.style.height = canvas.height + 'px';
       redrawCanvas();
     }
 
@@ -611,7 +546,7 @@
         ctx.lineJoin = 'round';
         stroke.points.forEach((pt, i) => {
           const x = pt.x * canvas.width;
-          const y = pt.y * canvas.height;
+          const y = pt.y * canvas.width;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
@@ -622,6 +557,7 @@
 
     function toggleDrawMode() {
       drawEnabled = !drawEnabled;
+      document.getElementById('pen-options').classList.toggle('show', drawEnabled);
       const btn = document.getElementById('draw-mode-btn');
       if (drawEnabled) {
         btn.classList.add('active');
@@ -662,7 +598,7 @@
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
       return {
         x: (clientX - rect.left) / canvas.width,
-        y: (clientY - rect.top) / canvas.height
+        y: (clientY - rect.top) / canvas.width
       };
     }
 
@@ -690,14 +626,14 @@
       }
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.moveTo(pos.x * canvas.width, pos.y * canvas.height);
+      ctx.moveTo(pos.x * canvas.width, pos.y * canvas.width);
     }
 
     function draw(e) {
       if (!isDrawing) return;
       const pos = getMousePos(e);
       currentStroke.points.push(pos);
-      ctx.lineTo(pos.x * canvas.width, pos.y * canvas.height);
+      ctx.lineTo(pos.x * canvas.width, pos.y * canvas.width);
       ctx.stroke();
     }
 
@@ -717,9 +653,7 @@
 
     function renderQuestion() {
       const q = questions[currentSlide];
-      document.getElementById('q-number-circle').textContent = currentSlide + 1;
-      const catPill = document.getElementById('q-category-pill');
-      catPill.textContent = q.category || '{{TOPIC}}';
+      document.getElementById('q-number').textContent = currentSlide + 1;
       document.getElementById('question-text').innerHTML = q.question;
 
       const optsContainer = document.getElementById('options-container');
@@ -744,13 +678,12 @@
         });
       }
 
-      document.getElementById('correct-answer').textContent = `正確答案：${q.answer || ''}`;
-      document.getElementById('explanation-text').innerHTML = `解析：${q.explanation || ''}`;
+      document.getElementById('correct-answer').textContent = q.answer ? `答案：${q.answer}` : '';
+      document.getElementById('explanation-text').innerHTML = q.explanation || '';
 
       document.getElementById('explanation-box').style.display = 'none';
       const ansBtn = document.getElementById('toggle-answer-btn');
       ansBtn.classList.remove('active');
-      ansBtn.textContent = '顯示答案與解析';
 
       document.getElementById('slide-indicator').textContent = `${currentSlide + 1} / ${questions.length}`;
 
@@ -785,7 +718,6 @@
       if (box.style.display === 'none' || box.style.display === '') {
         box.style.display = 'block';
         btn.classList.add('active');
-        btn.textContent = '隱藏答案與解析';
         if (q.answer) {
           optsContainer.querySelectorAll('.slide-option-item').forEach(el => {
             if (el.textContent.trim().startsWith(q.answer)) {
@@ -796,7 +728,6 @@
       } else {
         box.style.display = 'none';
         btn.classList.remove('active');
-        btn.textContent = '顯示答案與解析';
         optsContainer.querySelectorAll('.slide-option-item').forEach(el => {
           el.classList.remove('selected-correct', 'selected-wrong');
         });
@@ -877,6 +808,7 @@
         toggleAnswer();
       } else if (e.key === '+' || e.key === '=') changeScale(0.1);
       else if (e.key === '-') changeScale(-0.1);
+      else if (e.key.toLowerCase() === 'm') toggleDock();
       else if (e.key.toLowerCase() === 'w') toggleDrawMode();
       else if (e.key.toLowerCase() === 'f') toggleFullscreen();
     });
