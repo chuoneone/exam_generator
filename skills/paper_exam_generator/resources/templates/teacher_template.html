@@ -78,7 +78,7 @@
       flex-direction: column;
     }
 
-    /* 控制列：收合時只剩右下角一顆頁碼，展開後才出現換題、答案與工具 */
+    /* 控制列：收合時只剩右下角的頁碼與「工具列」按鈕，展開後才出現換題、答案與工具 */
     .dock {
       position: fixed;
       right: 20px;
@@ -116,12 +116,6 @@
 
     .dock.open.tools-open .dock-tools {
       display: flex;
-    }
-
-    .dock:not(.open) .dock-bar {
-      background-color: transparent;
-      border-color: transparent;
-      box-shadow: none;
     }
 
     .dock:not(.open) .dock-extra {
@@ -179,7 +173,25 @@
       color: #FFFFFF;
     }
 
-    .page-btn {
+    @media (max-width: 600px) {
+      .dock-bar {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        border-radius: 24px;
+      }
+    }
+
+    .dock-toggle {
+      gap: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .page-num {
+      padding: 0 12px;
+      font-size: 11.5pt;
+      white-space: nowrap;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -391,7 +403,7 @@
       </div>
     </main>
 
-    <!-- 控制列（預設收合，只剩頁碼） -->
+    <!-- 控制列（預設收合） -->
     <nav class="dock" id="dock">
       <div class="dock-tools" id="dock-tools">
         <div class="tool-row">
@@ -432,9 +444,13 @@
         <button class="pill-btn dock-extra" onclick="prevSlide()" title="上一題 (←)" aria-label="上一題">
           <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <button class="pill-btn page-btn" id="slide-indicator" onclick="toggleDock()" aria-expanded="false">1 / 1</button>
+        <span class="page-num" id="slide-indicator">1 / 1</span>
         <button class="pill-btn dock-extra" onclick="nextSlide()" title="下一題 (→)" aria-label="下一題">
           <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="pill-btn dock-toggle" id="dock-toggle" onclick="toggleDock()" title="展開或收合 (M)" aria-expanded="false">
+          <svg class="svg-icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <span id="dock-toggle-label">工具列</span>
         </button>
       </div>
     </nav>
@@ -459,9 +475,9 @@
     // 展開或收合會記住，下次打開維持同樣狀態
     function setDock(open) {
       document.getElementById('dock').classList.toggle('open', open);
-      const btn = document.getElementById('slide-indicator');
+      const btn = document.getElementById('dock-toggle');
       btn.setAttribute('aria-expanded', open);
-      btn.title = open ? '收合控制列 (M)' : '展開控制列 (M)';
+      document.getElementById('dock-toggle-label').textContent = open ? '收合' : '工具列';
       try { localStorage.setItem('slides-dock', open ? 'open' : 'closed'); } catch (e) {}
     }
 
