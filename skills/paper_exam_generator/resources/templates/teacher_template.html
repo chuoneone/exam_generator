@@ -29,6 +29,8 @@
       --shadow-card: 0 12px 32px rgba(31, 41, 55, 0.05);
       --shadow-pill: 0 6px 20px rgba(31, 41, 55, 0.08);
       --text-scale: 1.0;
+      /* 字級單位：隨螢幕寬高放大，投影時題目約佔畫面高度的二十分之一 */
+      --u: clamp(0.8pt, min(0.135vw, 0.24vh), 3pt);
     }
 
     [data-theme="dark"] {
@@ -224,11 +226,16 @@
       align-items: flex-start;
       padding: 9vh 64px 96px 64px;
       overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .slide-body::-webkit-scrollbar {
+      display: none;
     }
 
     .slide-card {
       width: 100%;
-      max-width: 1060px;
+      max-width: calc(795 * var(--u));
       margin: 0;
       position: relative;
       z-index: 10;
@@ -250,7 +257,7 @@
       min-width: 1.2em;
       text-align: right;
       color: var(--accent);
-      font-size: calc(22pt * var(--text-scale));
+      font-size: calc(22 * var(--u) * var(--text-scale));
       font-weight: 700;
       line-height: 1.55;
     }
@@ -263,7 +270,7 @@
     /* Question Text */
     .slide-question-text {
       font-family: 'LXGW WenKai TC', 'Noto Sans TC', sans-serif;
-      font-size: calc(22pt * var(--text-scale));
+      font-size: calc(22 * var(--u) * var(--text-scale));
       font-weight: 700;
       line-height: 1.55;
       color: var(--text-main);
@@ -274,6 +281,7 @@
     .slide-options {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 12px;
       margin-bottom: 26px;
     }
@@ -284,7 +292,7 @@
 
     .slide-option-item {
       font-family: 'LXGW WenKai TC', 'Noto Sans TC', sans-serif;
-      font-size: calc(17pt * var(--text-scale));
+      font-size: calc(17 * var(--u) * var(--text-scale));
       line-height: 1.5;
       padding: 12px 18px;
       margin-left: -18px;
@@ -318,7 +326,7 @@
       background-color: var(--accent-soft);
       border-radius: 12px;
       display: none;
-      font-size: calc(15pt * var(--text-scale));
+      font-size: calc(15 * var(--u) * var(--text-scale));
       line-height: 1.65;
     }
 
@@ -326,7 +334,7 @@
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
-      font-size: calc(16pt * var(--text-scale));
+      font-size: calc(16 * var(--u) * var(--text-scale));
     }
 
     .explanation-body {
@@ -524,8 +532,9 @@
       const container = document.getElementById('slide-body-container');
       canvas.style.height = '0px';
       canvas.width = container.clientWidth;
-      canvas.height = Math.max(container.scrollHeight, container.clientHeight);
-      canvas.style.height = canvas.height + 'px';
+      const overflow = container.scrollHeight > container.clientHeight + 1;
+      canvas.height = overflow ? container.scrollHeight : container.clientHeight;
+      canvas.style.height = overflow ? canvas.height + 'px' : '100%';
       redrawCanvas();
     }
 
